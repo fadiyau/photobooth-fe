@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
+import SelectModeModal from '../components/SelectModeModal'; // Import modalnya
 
 export default function FramesSection() {
   const [currentPage, setCurrentPage] = useState(1);
+  // Tambahkan state untuk mengontrol buka/tutup modal
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  
   // Batasan jumlah item per halaman (4x2 = 8 data)
   const itemsPerPage = 8;
 
@@ -26,17 +30,12 @@ export default function FramesSection() {
   ];
 
   {/* ================= LOGIKA SMART PAGINATION ================= */}
-  // Menghitung batas index data yang akan dipotong
   const indexOfLastItem = currentPage * itemsPerPage; 
   const indexOfFirstItem = indexOfLastItem - itemsPerPage; 
   
-  // Memotong data asli berdasarkan halaman aktif
   const displayedFrames = allFrames.slice(indexOfFirstItem, indexOfLastItem);
-
-  // Menghitung total seluruh halaman yang tersedia (16 data / 8 = 2 halaman)
   const totalPages = Math.ceil(allFrames.length / itemsPerPage);
 
-  // Fungsi navigasi tombol
   const handlePrevPage = () => {
     setCurrentPage((prev) => Math.max(prev - 1, 1));
   };
@@ -55,8 +54,11 @@ export default function FramesSection() {
             key={frame.id} 
             className="group border border-gray-300 rounded-2xl p-3 flex flex-col bg-white shadow-sm hover:shadow-md transition-all duration-300"
           >
-            {/* PLACEHOLDER GAMBAR */}
-            <div className="w-full aspect-[3/4] bg-slate-200 rounded-xl flex items-center justify-center relative overflow-hidden mb-4 cursor-pointer">
+            {/* PLACEHOLDER GAMBAR - Ditambahkan fungsi onClick untuk memicu modal */}
+            <div 
+              onClick={() => setIsModalOpen(true)}
+              className="w-full aspect-[3/4] bg-slate-200 rounded-xl flex items-center justify-center relative overflow-hidden mb-4 cursor-pointer"
+            >
               <svg className="absolute inset-0 w-full h-full text-slate-300" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <line x1="0" y1="0" x2="100%" y2="100%" stroke="currentColor" strokeWidth="1.5" />
                 <line x1="100%" y1="0" x2="0" y2="100%" stroke="currentColor" strokeWidth="1.5" />
@@ -108,7 +110,7 @@ export default function FramesSection() {
             </svg>
           </button>
           
-          {/* Label Dinamis (Page 1, Page 2, dst) */}
+          {/* Label Dinamis */}
           <span className="text-sm font-medium text-gray-700 select-none">
             Page {currentPage}
           </span>
@@ -126,6 +128,12 @@ export default function FramesSection() {
           
         </div>
       </div>
+
+      {/* ================= MODAL SELECT MODE INTERAKTIF ================= */}
+      <SelectModeModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
 
     </section>
   );

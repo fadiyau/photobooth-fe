@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
+import SelectModeModal from '../components/SelectModeModal';
+
 
 export default function TopTrendsSection({ isPageFrame = false }) {
   const [currentPage, setCurrentPage] = useState(1);
+  // State untuk mengontrol buka/tutup modal
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Data Mentah / API Placeholder
   const allFrames = [
@@ -15,7 +19,6 @@ export default function TopTrendsSection({ isPageFrame = false }) {
     { id: 8, name: 'Frame 8', photosCount: 3 },
   ];
 
-  
   const displayedFrames = isPageFrame ? allFrames : allFrames.slice(0, 4);
 
   return (
@@ -30,12 +33,15 @@ export default function TopTrendsSection({ isPageFrame = false }) {
       {/* GRID CONTAINER FRAME */}
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
         {displayedFrames.map((frame) => (
-          <div 
-            key={frame.id} 
+          <div
+            key={frame.id}
             className="group border border-gray-300 rounded-2xl p-3 flex flex-col bg-white shadow-sm hover:shadow-md transition-all duration-300"
           >
-            {/* PLACEHOLDER GAMBAR */}
-            <div className="w-full aspect-[3/4] bg-slate-200 rounded-xl flex items-center justify-center relative overflow-hidden mb-4 cursor-pointer">
+            {/* PLACEHOLDER GAMBAR - Memicu modal saat diklik */}
+            <div
+              onClick={() => setIsModalOpen(true)}
+              className="w-full aspect-[3/4] bg-slate-200 rounded-xl flex items-center justify-center relative overflow-hidden mb-4 cursor-pointer"
+            >
               <svg className="absolute inset-0 w-full h-full text-slate-300" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" strokeWidth="1.5" />
                 <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" strokeWidth="1.5" />
@@ -74,10 +80,9 @@ export default function TopTrendsSection({ isPageFrame = false }) {
 
       {/* ================= LOGIKAL FOOTER KARTU (SEE MORE) ================= */}
       {isPageFrame ? (
-        /* JIKA DI FRAME PAGE: Tampilkan Navigasi Pagination */
         <div className="flex justify-center">
           <div className="inline-flex items-center justify-between border border-gray-300 rounded-full py-2 px-4 min-w-[240px] sm:min-w-[280px] bg-white shadow-xs">
-            <button 
+            <button
               className="p-1 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             >
@@ -88,7 +93,7 @@ export default function TopTrendsSection({ isPageFrame = false }) {
             <span className="text-sm font-medium text-gray-700 select-none">
               Page {currentPage}
             </span>
-            <button 
+            <button
               className="p-1 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
               onClick={() => setCurrentPage((prev) => prev + 1)}
             >
@@ -99,13 +104,18 @@ export default function TopTrendsSection({ isPageFrame = false }) {
           </div>
         </div>
       ) : (
-        
         <div className="flex justify-center">
           <button className="px-16 py-3 border-2 border-blue-600 text-blue-600 font-semibold text-base rounded-lg hover:bg-blue-50 transition-colors cursor-pointer">
             See More
           </button>
         </div>
       )}
+
+      {/* ================= MODAL SELECT MODE INTERAKTIF ================= */}
+      <SelectModeModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
 
     </section>
   );
